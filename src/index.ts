@@ -4,12 +4,14 @@ import { GuardPolicy, Plugin, SecurityVerdict } from "./types.js";
 import { createValidateTransactionAction } from "./actions/validateTransaction.js";
 import { createVerifyX402Action } from "./actions/verifyX402.js";
 import { createGetPolicyAction } from "./actions/getPolicy.js";
+import { createVerifyInfrastructureAction } from "./actions/verifyInfrastructure.js";
 import { createPromptSafetyEvaluator } from "./evaluators/promptSafety.js";
 import { createGuardPolicyProvider } from "./providers/guardPolicy.js";
 
 export * from "./types.js";
 export * from "./constants.js";
 export * from "./engine.js";
+export * from "./actions/verifyInfrastructure.js";
 
 /**
  * Wraps any EVM wallet provider (viem WalletClient, ethers Signer, or Eliza wallet provider)
@@ -90,6 +92,7 @@ export function createBaseGuardPlugin(customPolicy?: Partial<GuardPolicy>): Base
       createValidateTransactionAction(engine),
       createVerifyX402Action(engine),
       createGetPolicyAction(engine),
+      createVerifyInfrastructureAction(),
     ],
     evaluators: [
       createPromptSafetyEvaluator(engine),

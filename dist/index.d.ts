@@ -3,6 +3,7 @@ import { GuardPolicy, Plugin, SecurityVerdict } from "./types.js";
 export * from "./types.js";
 export * from "./constants.js";
 export * from "./engine.js";
+export * from "./actions/verifyInfrastructure.js";
 /**
  * Wraps any EVM wallet provider (viem WalletClient, ethers Signer, or Eliza wallet provider)
  * to intercept and inspect transactions before they are signed or broadcast.
